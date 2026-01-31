@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>セクター上昇率ランキング</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>セクター上昇率ランキング</h1>
+    <div class="controls">
+      <label>weeks:
+        <select id="weeks">
+          <!-- 1..9 -->
+          <script>for(let i=1;i<=9;i++) document.write(`<option value="${i}">${i}</option>`);</script>
+        </select>
+      </label>
+      <button id="refresh">表示</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="meta" class="meta">--</div>
+    <div id="list" class="grid"></div>
+    <div id="loading" class="loading" hidden>読み込み中…</div>
+
+    <!-- 追加: 日経チャート領域 -->
+    <section class="chart-section">
+      <div class="chart-header">
+        <h2>日経225 チャート</h2>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="nikkeiDays">
+            <option value="30">30日</option>
+            <option value="60">60日</option>
+            <option value="90" selected>90日</option>
+            <option value="180">180日</option>
+          </select>
+          <button id="nikkeiRefresh">更新</button>
+        </div>
+      </div>
+      <div id="nikkeiMeta" class="meta">--</div>
+      <div id="nikkeiChart" style="width:100%;max-width:1000px;height:280px;"></div>
+    </section>
+  </main>
+
+  <footer class="footer">デモ：ローカルの /api/rankings を使用</footer>
+
+  <!-- 追加: file:// で開いた際に相対 /api/ 呼び出しを localhost:3000 にリライトする（サーバがある場合は不要） -->
+  <script>
+  (function(){
+    const FORCE_BASE = 'http://localhost:3000';
+    const _fetch = window.fetch.bind(window);
+    window.fetch = function(input, init){
+      try{
+        if (typeof input === 'string') {
+          if (input.startsWith('/api/')) input = FORCE_BASE + input;
+        } else if (input && input.url && input.url.startsWith('file://') && input.url.includes('/api/')) {
+          const u = new URL(input.url.replace('file://', 'http://localhost/'));
+          input = FORCE_BASE + u.pathname + (u.search || '');
+        }
+      } catch(e){}
+      return _fetch(input, init);
+    };
+  })();
+  </script>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[
+  { "sector": "Technology", "date": "2025-01-25", "price": 150 },
+  { "sector": "Technology", "date": "2025-01-18", "price": 140 },
+  { "sector": "Technology", "date": "2024-12-25", "price": 120 },
+
+  { "sector": "Healthcare", "date": "2025-01-25", "price": 80 },
+  { "sector": "Healthcare", "date": "2025-01-18", "price": 82 },
+  { "sector": "Healthcare", "date": "2024-12-25", "price": 76 },
+
+  { "sector": "Finance", "date": "2025-01-25", "price": 200 },
+  { "sector": "Finance", "date": "2025-01-18", "price": 190 },
+  { "sector": "Finance", "date": "2024-12-25", "price": 195 }
+]
